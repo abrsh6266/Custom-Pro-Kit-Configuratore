@@ -1,0 +1,27 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Configuration {
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  name              String?
+  bladeId           String
+  forehandRubberId  String
+  backhandRubberId  String
+  speed             Float
+  spin              Float
+  control           Float
+  totalWeight       Float
+  balance           String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
